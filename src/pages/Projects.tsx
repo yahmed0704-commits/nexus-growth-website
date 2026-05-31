@@ -12,8 +12,8 @@ const projects = [
     type: 'Fix & Flip',
     gold: true,
     details: 'Multi-unit property currently under contract. Hardwood floors throughout, updated kitchen with white shaker cabinets and stainless appliances, two bathrooms, in-unit laundry, and multiple bedrooms across two floors. Full renovation planned.',
-    budget: 'Pending',
-    timeline: '2026',
+    budget: '',
+    timeline: '',
     photos: [
       `${BASE}stone-exterior-front.jpeg`,
       `${BASE}stone-exterior-side.jpeg`,
