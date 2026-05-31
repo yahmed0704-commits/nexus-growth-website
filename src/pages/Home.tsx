@@ -100,9 +100,11 @@ const stats = [
   { num: 'New York', label: 'Market Focus' },
 ];
 
+const BASE = import.meta.env.BASE_URL;
+
 const projects = [
-  { name: '22 James St',  location: 'Binghamton, NY',  status: 'Active Renovation', type: 'Fix & Flip',    gold: true,  progress: 45 },
-  { name: '10 Stone St',  location: 'Binghamton, NY',  status: 'Under Contract',    type: 'Fix & Flip',    gold: true,  progress: null },
+  { name: '22 James St',  location: 'Binghamton, NY',  status: 'Active Renovation', type: 'Fix & Flip',    gold: true,  progress: 45,   photo: `${BASE}james-exterior.jpeg` },
+  { name: '10 Stone St',  location: 'Binghamton, NY',  status: 'Under Contract',    type: 'Fix & Flip',    gold: true,  progress: null, photo: `${BASE}stone-exterior-front.jpeg` },
 ];
 
 const why = [
@@ -375,16 +377,15 @@ export default function Home() {
             <Link to="/projects" className="text-sm font-semibold transition-colors flex-shrink-0" style={{ color: '#C9912A' }}>View All →</Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-5">
-            {projects.map(({ name, location, status, type, gold, progress }) => (
-              <div key={name} className="rounded-2xl overflow-hidden transition-all duration-200 group hover:border-[rgba(201,145,42,0.3)]" style={{ border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(8,15,24,0.5)', backdropFilter: 'blur(8px)' }}>
+            {projects.map(({ name, location, status, type, gold, progress, photo }) => (
+              <Link key={name} to="/projects" className="rounded-2xl overflow-hidden transition-all duration-200 group hover:border-[rgba(201,145,42,0.3)] block" style={{ border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(8,15,24,0.5)', backdropFilter: 'blur(8px)' }}>
                 {/* Card visual */}
-                <div className="h-36 md:h-40 flex items-center justify-center relative overflow-hidden" style={{
-                  background: 'linear-gradient(135deg, #111e2c, #0d1825)',
-                  backgroundImage: 'linear-gradient(rgba(201,145,42,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(201,145,42,0.04) 1px, transparent 1px)',
-                  backgroundSize: '20px 20px',
-                }}>
-                  <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse at 50% 60%, rgba(201,145,42,0.06) 0%, transparent 70%)' }} />
-                  <BuildingIllustration />
+                <div className="h-36 md:h-40 relative overflow-hidden">
+                  <img src={photo} alt={name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(8,15,24,0.5) 0%, transparent 60%)' }} />
+                  <div className="absolute top-3 right-3 flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-semibold" style={{ background: 'rgba(8,15,24,0.75)', color: '#C9912A', backdropFilter: 'blur(6px)', border: '1px solid rgba(201,145,42,0.25)' }}>
+                    View Project →
+                  </div>
                 </div>
 
                 <div className="p-4 md:p-5">
@@ -411,7 +412,7 @@ export default function Home() {
                     </div>
                   )}
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
