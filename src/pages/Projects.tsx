@@ -37,8 +37,8 @@ const projects = [
     type: 'Fix & Flip',
     gold: true,
     details: 'Full gut renovation underway on a multi-unit property. Basement fully drywalled with new HVAC and plumbing rough-in. Interior staircase refinished with new treads, white risers, and updated wainscoting. Bedrooms cleared and being prepped for new flooring and paint throughout.',
-    budget: 'In Progress',
-    timeline: '2026',
+    budget: '',
+    timeline: 'July 2026',
     photos: [
       `${BASE}james-exterior.jpeg`,
       `${BASE}james-bedroom-1.jpeg`,
@@ -217,11 +217,13 @@ export default function Projects() {
                   <div className="text-xs mb-1" style={{ color: 'rgba(255,255,255,0.5)' }}>📍 {location}</div>
                   <div className="text-xs font-semibold mb-3" style={{ color: '#C9912A' }}>{type}</div>
                   <p className="text-xs leading-relaxed mb-4" style={{ color: 'rgba(255,255,255,0.4)' }}>{details}</p>
-                  <div className="grid grid-cols-2 gap-2 md:gap-3 text-xs mb-4">
-                    <div className="rounded-lg p-2.5" style={{ background: '#080f18' }}>
-                      <div className="mb-0.5" style={{ color: 'rgba(255,255,255,0.3)' }}>Budget</div>
-                      <div style={{ color: 'rgba(255,255,255,0.6)' }}>{budget}</div>
-                    </div>
+                  <div className={`grid gap-2 md:gap-3 text-xs mb-4 ${budget ? 'grid-cols-2' : 'grid-cols-1'}`}>
+                    {budget && (
+                      <div className="rounded-lg p-2.5" style={{ background: '#080f18' }}>
+                        <div className="mb-0.5" style={{ color: 'rgba(255,255,255,0.3)' }}>Budget</div>
+                        <div style={{ color: 'rgba(255,255,255,0.6)' }}>{budget}</div>
+                      </div>
+                    )}
                     <div className="rounded-lg p-2.5" style={{ background: '#080f18' }}>
                       <div className="mb-0.5" style={{ color: 'rgba(255,255,255,0.3)' }}>Timeline</div>
                       <div style={{ color: 'rgba(255,255,255,0.6)' }}>{timeline}</div>
