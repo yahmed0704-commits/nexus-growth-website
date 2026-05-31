@@ -6,6 +6,31 @@ const BASE = import.meta.env.BASE_URL;
 
 const projects = [
   {
+    name: '10 Stone St',
+    location: 'Binghamton, NY 13903',
+    status: 'Under Contract',
+    type: 'Fix & Flip',
+    gold: true,
+    details: 'Multi-unit property currently under contract. Hardwood floors throughout, updated kitchen with white shaker cabinets and stainless appliances, two bathrooms, in-unit laundry, and multiple bedrooms across two floors. Full renovation planned.',
+    budget: 'Pending',
+    timeline: '2026',
+    photos: [
+      `${BASE}stone-exterior-front.jpeg`,
+      `${BASE}stone-exterior-side.jpeg`,
+      `${BASE}stone-living-room.jpeg`,
+      `${BASE}stone-kitchen.jpeg`,
+      `${BASE}stone-bedroom-1.jpeg`,
+      `${BASE}stone-bedroom-2.jpeg`,
+      `${BASE}stone-bedroom-3.jpeg`,
+      `${BASE}stone-bedroom-4.jpeg`,
+      `${BASE}stone-bath-1.jpeg`,
+      `${BASE}stone-bath-2.jpeg`,
+      `${BASE}stone-laundry.jpeg`,
+      `${BASE}stone-hallway.jpeg`,
+      `${BASE}stone-room.jpeg`,
+    ],
+  },
+  {
     name: '22 James St',
     location: 'Binghamton, NY 13903',
     status: 'Active Renovation',
