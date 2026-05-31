@@ -2,10 +2,39 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PhotoGallery from '../components/PhotoGallery';
 
+const BASE = import.meta.env.BASE_URL;
+
 const projects = [
   {
     name: '22 James St',
     location: 'Binghamton, NY 13903',
+    status: 'Active Renovation',
+    type: 'Fix & Flip',
+    gold: true,
+    details: 'Full gut renovation underway on a multi-unit property. Basement fully drywalled with new HVAC and plumbing rough-in. Interior staircase refinished with new treads, white risers, and updated wainscoting. Bedrooms cleared and being prepped for new flooring and paint throughout.',
+    budget: 'In Progress',
+    timeline: '2026',
+    photos: [
+      `${BASE}james-exterior.jpeg`,
+      `${BASE}james-bedroom-1.jpeg`,
+      `${BASE}james-bedroom-2.jpeg`,
+      `${BASE}james-bedroom-3.jpeg`,
+      `${BASE}james-bedroom-4.jpeg`,
+      `${BASE}james-bedroom-5.jpeg`,
+      `${BASE}james-sunroom.jpeg`,
+      `${BASE}james-stairs-1.jpeg`,
+      `${BASE}james-stairs-2.jpeg`,
+      `${BASE}james-dining.jpeg`,
+      `${BASE}james-bathroom.jpeg`,
+      `${BASE}james-basement-1.jpeg`,
+      `${BASE}james-basement-2.jpeg`,
+      `${BASE}james-basement-3.jpeg`,
+      `${BASE}james-basement-4.jpeg`,
+    ],
+  },
+  {
+    name: 'Maple St.',
+    location: 'Maplewood, NY',
     status: 'Active Renovation',
     type: 'Fix & Flip',
     gold: true,
@@ -37,8 +66,6 @@ const projects = [
     photos: [] as string[],
   },
 ];
-
-const BASE = import.meta.env.BASE_URL;
 
 const completed = [
   {
