@@ -1,7 +1,32 @@
+import { useEffect, useState } from 'react';
+import PhotoGallery from '../components/PhotoGallery';
 import { Link } from 'react-router-dom';
 
 const units = [
   {
+    address: '10 Stone St',
+    city: 'Binghamton, NY',
+    status: 'Vacant',
+    statusColor: 'bg-gold/20 text-gold',
+    rent: '$1,000 per bedroom',
+    beds: '',
+    baths: '',
+    type: 'Student Housing',
+    available: 'Available Now',
+    description: 'Great location for students! Newly renovated housing in a convenient Binghamton location. A clean, updated home with easy access to campus and nearby amenities.',
+    features: [
+      'Directly across from Binghamton General Hospital',
+      'About a 10-minute walk to the university campus',
+      'Newly renovated',
+      'Huge storage space',
+    ],
+    cta: true,
+    photos: [2, 4, 5, 3, 1, 6, 7, 8, 9, 10, 11, 12, 13].map(
+      (number) => `${import.meta.env.BASE_URL}stone-st-${number}.jpeg`,
+    ),
+  },
+  {
+    photos: [] as string[],
     address: '156 Willow Dr.',
     city: 'Montclair, NJ',
     status: 'Active',
@@ -14,6 +39,7 @@ const units = [
     features: ['In-unit laundry', 'Private parking', 'Updated kitchen', 'Backyard'],
   },
   {
+    photos: [] as string[],
     address: '310 Riverside Ct., Unit 1',
     city: 'Bloomfield, NJ',
     status: 'Ending Soon',
@@ -25,23 +51,20 @@ const units = [
     available: 'Available Soon',
     features: ['On-site parking', 'Updated bathroom', 'Natural light', 'Quiet neighborhood'],
   },
-  {
-    address: '310 Riverside Ct., Unit 2',
-    city: 'Bloomfield, NJ',
-    status: 'Vacant',
-    statusColor: 'bg-gold/20 text-gold',
-    rent: '[Price — placeholder]',
-    beds: '2',
-    baths: '1',
-    type: 'Multi-Family Unit',
-    available: 'Available Now',
-    features: ['On-site parking', 'Renovated unit', 'New appliances', 'Quiet neighborhood'],
-  },
 ];
 
 export default function Rentals() {
+  const [gallery, setGallery] = useState<{ photos: string[]; title: string; subtitle: string } | null>(null);
+  useEffect(() => {
+    if (window.location.hash === '#10-stone-st') {
+      const frame = requestAnimationFrame(() => document.getElementById('10-stone-st')?.scrollIntoView());
+      return () => cancelAnimationFrame(frame);
+    }
+    return undefined;
+  }, []);
   return (
     <div>
+      {gallery && <PhotoGallery photos={gallery.photos} title={gallery.title} subtitle={gallery.subtitle} onClose={() => setGallery(null)} />}
       <section className="page-hero">
         <div className="container-site text-center">
           <div className="section-label">FIND YOUR HOME</div>
@@ -55,11 +78,15 @@ export default function Rentals() {
       <section className="py-20 bg-navy-dark">
         <div className="container-site">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-16">
-            {units.map(({ address, city, status, statusColor, rent, beds, baths, type, available, features }) => (
-              <div key={address} className="rounded-2xl border border-white/10 hover:border-gold/30 transition-all overflow-hidden" style={{ background: 'rgba(27,43,75,0.3)' }}>
+            {units.map(({ address, city, status, statusColor, rent, beds, baths, type, available, features, photos, description }) => (
+              <div key={address} id={address === '10 Stone St' ? '10-stone-st' : undefined} className="rounded-2xl border border-white/10 hover:border-gold/30 transition-all overflow-hidden" style={{ background: 'rgba(27,43,75,0.3)', scrollMarginTop: 100 }}>
                 {/* Photo placeholder */}
                 <div className="h-48 flex items-center justify-center relative" style={{ background: 'rgba(201,145,42,0.07)' }}>
-                  <span className="text-6xl">🏡</span>
+                  {photos.length > 0 ? (
+                    <button className="w-full h-full" aria-label={`View photos of ${address}`} onClick={() => setGallery({ photos, title: address, subtitle: city })}>
+                      <img src={photos[0]} alt={address} className="w-full h-full object-cover" />
+                    </button>
+                  ) : <span className="text-6xl">🏡</span>}
                   <div className={`absolute top-3 right-3 text-xs font-semibold px-2.5 py-1 rounded-full ${statusColor}`}>{status}</div>
                 </div>
                 <div className="p-6">
@@ -68,9 +95,10 @@ export default function Rentals() {
                   <div className="text-gold font-black text-xl mb-1">{rent}</div>
                   <div className="text-white/30 text-xs mb-4">{available}</div>
 
+                  {description && <p className="text-white/60 text-sm leading-relaxed mb-4">{description}</p>}
                   <div className="flex gap-4 text-xs text-white/60 mb-4">
-                    <span>🛏 {beds} bed</span>
-                    <span>🚿 {baths} bath</span>
+                    {beds && <span>🛏 {beds} bed</span>}
+                    {baths && <span>🚿 {baths} bath</span>}
                     <span>🏠 {type}</span>
                   </div>
 
@@ -82,6 +110,15 @@ export default function Rentals() {
                     ))}
                   </ul>
 
+                  {photos.length > 0 && (
+                    <button onClick={() => setGallery({ photos, title: address, subtitle: city })} className="block w-full text-center text-gold text-sm font-semibold py-2.5 rounded-lg bg-gold/20 mb-2">View Photos ({photos.length})</button>
+                  )}
+                  {address === '10 Stone St' ? (
+                    <div className="flex flex-col gap-2">
+                      <a href="mailto:admins@nexusgrowthinc.com?subject=10%20Stone%20St%20Rental%20Inquiry" className="btn-gold justify-center text-center text-sm">Message / Schedule a Showing</a>
+                      <a href="tel:+12126580007" className="text-gold text-sm text-center py-2">Call (212) 658-0007</a>
+                    </div>
+                  ) : (
                   <Link
                     to="/contact"
                     className={`block text-center text-sm font-semibold py-2.5 rounded-lg transition-all ${
@@ -92,6 +129,7 @@ export default function Rentals() {
                   >
                     {status === 'Active' ? 'Currently Occupied' : 'Inquire About This Unit'}
                   </Link>
+                  )}
                 </div>
               </div>
             ))}
