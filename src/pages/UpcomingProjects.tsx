@@ -21,6 +21,8 @@ const upcoming = [
       `${BASE}conklin-living.jpg`,
       `${BASE}conklin-dining.jpg`,
       `${BASE}conklin-kitchen.jpg`,
+      `${BASE}conklin-utility.jpg`,
+      `${BASE}conklin-aerial-wide.jpg`,
     ],
   },
 ];
