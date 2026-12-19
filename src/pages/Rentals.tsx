@@ -2,61 +2,38 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import PhotoGallery from '../components/PhotoGallery';
 
+const BASE = import.meta.env.BASE_URL;
+
+const stonePhotos = [3, 4, 2, 1, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(
+  (n) => `${BASE}stone-rental-${n}.jpeg`,
+);
+
 const units = [
   {
     address: '10 Stone St',
     city: 'Binghamton, NY',
-    status: 'Vacant',
-    statusStyle: { background: 'rgba(201,145,42,0.2)', color: '#C9912A' },
-    rent: '$1,000 per bedroom',
+    status: 'Rented',
+    statusStyle: { background: '#14532d', color: '#ffffff' },
+    rent: '',
     beds: '',
     baths: '',
     type: 'Student Housing',
-    available: 'Available Now',
-    description: 'Great location for students! Newly renovated housing in a convenient Binghamton location. A clean, updated home with easy access to campus and nearby amenities.',
+    available: 'Currently rented — No longer available',
     features: [
+      'Newly renovated',
       'Directly across from Binghamton General Hospital',
       'About a 10-minute walk to the university campus',
-      'Newly renovated',
       'Huge storage space',
+      'Easy access to nearby amenities',
     ],
-    cta: true,
-    photos: [2, 4, 5, 3, 1, 6, 7, 8, 9, 10, 11, 12, 13].map(
-      (number) => `${import.meta.env.BASE_URL}stone-st-${number}.jpeg`,
-    ),
-  },
-  {
-    address: '156 Willow Dr.',
-    city: 'Montclair, NY',
-    status: 'Active',
-    statusStyle: { background: 'rgba(34,197,94,0.2)', color: '#4ade80' },
-    rent: '$2,650 / mo',
-    beds: '3',
-    baths: '1.5',
-    type: 'Single Family',
-    available: 'Currently Leased',
-    features: ['In-unit laundry', 'Private parking', 'Updated kitchen', 'Backyard'],
     cta: false,
-    photos: [] as string[],
-  },
-  {
-    address: '310 Riverside Ct., Unit 1',
-    city: 'Bloomfield, NY',
-    status: 'Ending Soon',
-    statusStyle: { background: 'rgba(234,179,8,0.2)', color: '#facc15' },
-    rent: '$1,850 / mo',
-    beds: '2',
-    baths: '1',
-    type: 'Multi-Family Unit',
-    available: 'Available Soon',
-    features: ['On-site parking', 'Updated bathroom', 'Natural light', 'Quiet neighborhood'],
-    cta: true,
-    photos: [] as string[],
+    photos: stonePhotos,
   },
 ];
 
 export default function Rentals() {
   const [gallery, setGallery] = useState<{ photos: string[]; title: string; subtitle: string } | null>(null);
+
   useEffect(() => {
     if (window.location.hash === '#10-stone-st') {
       const frame = requestAnimationFrame(() => document.getElementById('10-stone-st')?.scrollIntoView());
@@ -82,24 +59,30 @@ export default function Rentals() {
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-7 md:mb-10">
             <div>
               <div className="section-label mb-2">FIND YOUR HOME</div>
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-white">Available Rentals</h1>
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-white">Rental Properties</h1>
               <p className="mt-2 text-sm" style={{ color: 'rgba(255,255,255,0.5)' }}>
                 Managed directly by Nexus Growth Inc. — no middlemen, just great homes.
               </p>
             </div>
-            <Link to="/contact" className="btn-gold flex-shrink-0 w-full sm:w-auto justify-center text-sm">
-              Inquire About a Unit
+            <Link to="/contact?topic=Available+Rentals" className="btn-gold flex-shrink-0 w-full sm:w-auto justify-center text-sm">
+              Ask About Future Availability
             </Link>
           </div>
 
+          {!units.some((u) => u.cta) && (
+            <p className="mb-6 text-sm text-white/70">
+              No rentals are currently available. 10 Stone Street is rented.
+            </p>
+          )}
+
           {/* Rental cards */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-5 mb-10 md:mb-16">
-            {units.map(({ address, city, status, statusStyle, rent, beds, baths, type, available, features, cta, photos, description }) => (
+            {units.map(({ address, city, status, statusStyle, rent, beds, baths, type, available, features, cta, photos }) => (
               <div
                 key={address}
                 id={address === '10 Stone St' ? '10-stone-st' : undefined}
-                className="rounded-2xl overflow-hidden transition-all"
-                style={{ background: 'rgba(27,43,75,0.3)', border: '1px solid rgba(255,255,255,0.1)', scrollMarginTop: 100 }}
+                className="rounded-2xl overflow-hidden transition-all scroll-mt-24"
+                style={{ background: 'rgba(27,43,75,0.3)', border: '1px solid rgba(255,255,255,0.1)' }}
               >
                 {/* Photo thumbnail */}
                 <div
@@ -124,11 +107,8 @@ export default function Rentals() {
                 <div className="p-4 md:p-5">
                   <h3 className="font-bold mb-1 text-white text-sm md:text-base leading-snug">{address}</h3>
                   <div className="text-xs mb-3" style={{ color: 'rgba(255,255,255,0.5)' }}>📍 {city}</div>
-                  <div className="font-black text-xl mb-0.5" style={{ color: '#C9912A' }}>{rent}</div>
+                  {rent && <div className="font-black text-xl mb-0.5" style={{ color: '#C9912A' }}>{rent}</div>}
                   <div className="text-xs mb-4" style={{ color: 'rgba(255,255,255,0.3)' }}>{available}</div>
-                  {description && (
-                    <p className="text-sm leading-relaxed mb-4" style={{ color: 'rgba(255,255,255,0.6)' }}>{description}</p>
-                  )}
 
                   <div className="flex flex-wrap gap-3 text-xs mb-4" style={{ color: 'rgba(255,255,255,0.6)' }}>
                     {beds && <span>🛏 {beds} bed</span>}
@@ -153,31 +133,23 @@ export default function Rentals() {
                         : { background: 'rgba(255,255,255,0.04)', color: 'rgba(255,255,255,0.25)', border: '1px solid rgba(255,255,255,0.08)', cursor: 'default', minHeight: 44 }
                       }
                     >
-                      {photos.length > 0 ? `📷 View Photos (${photos.length})` : '📷 Photos Coming Soon'}
+                      {photos.length > 0 ? `View Photos (${photos.length})` : 'Photos available on request'}
                     </button>
-                    {address === '10 Stone St' ? (
-                      <>
-                        <a
-                          href="mailto:admins@nexusgrowthinc.com?subject=10%20Stone%20St%20Rental%20Inquiry"
-                          className="btn-gold justify-center text-sm text-center"
-                        >
-                          Message / Schedule a Showing
-                        </a>
-                        <a href="tel:+12126580007" className="text-center text-sm py-2" style={{ color: '#C9912A' }}>
-                          Call (212) 658-0007
-                        </a>
-                      </>
+                    {cta ? (
+                      <Link
+                        to="/contact?topic=Available+Rentals"
+                        className="block text-center text-sm font-semibold py-2.5 rounded-lg transition-all"
+                        style={{ background: '#C9912A', color: '#080f18', minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                      >
+                        Inquire About This Unit
+                      </Link>
                     ) : (
-                    <Link
-                      to="/contact"
-                      className="block text-center text-sm font-semibold py-2.5 rounded-lg transition-all"
-                      style={cta
-                        ? { background: '#C9912A', color: '#080f18', minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center' }
-                        : { background: 'rgba(255,255,255,0.05)', color: 'rgba(255,255,255,0.4)', border: '1px solid rgba(255,255,255,0.1)', pointerEvents: 'none' as const, minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center' }
-                      }
-                    >
-                      {status === 'Active' ? 'Currently Occupied' : 'Inquire About This Unit'}
-                    </Link>
+                      <div
+                        className="block text-center text-sm font-semibold py-2.5 rounded-lg"
+                        style={{ background: 'rgba(255,255,255,0.05)', color: 'rgba(255,255,255,0.4)', border: '1px solid rgba(255,255,255,0.1)', minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                      >
+                        Currently Rented
+                      </div>
                     )}
                   </div>
                 </div>
@@ -228,7 +200,7 @@ export default function Rentals() {
           <p className="mb-6 text-sm md:text-base" style={{ color: 'rgba(255,255,255,0.5)' }}>
             Reach out and we'll get back to you within 24 hours.
           </p>
-          <Link to="/contact" className="btn-gold w-full sm:w-auto justify-center">Contact Us About Rentals</Link>
+          <Link to="/contact?topic=Available+Rentals" className="btn-gold w-full sm:w-auto justify-center">Contact Us About Rentals</Link>
         </div>
       </section>
     </div>

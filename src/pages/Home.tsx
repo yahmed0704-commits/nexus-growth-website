@@ -93,18 +93,27 @@ const services = [
   { Icon: IconUsers,    title: 'Investor Partnerships',    desc: 'Joint ventures and partnership structures built for mutual long-term growth.' },
 ];
 
-const stats = [
-  { num: '12+',    label: 'Properties Transformed' },
-  { num: '$5M+',   label: 'Active Deal Flow' },
-  { num: '2',      label: 'Projects In Progress' },
-  { num: 'New York', label: 'Market Focus' },
-];
-
 const BASE = import.meta.env.BASE_URL;
 
+const portfolio = [
+  { name: '10 Stone St', location: 'Binghamton, NY', status: 'Rented', type: 'Student Housing' },
+  { name: '22 James St', location: 'Binghamton, NY', status: 'Active Renovation', type: 'Fix & Flip' },
+  { name: '393 Conklin Ave', location: 'Binghamton, NY 13903', status: 'Under Contract', type: 'Fix & Flip' },
+  { name: '68 Thomas St', location: 'Johnson City, NY', status: 'Sold', type: 'Fix & Flip' },
+  { name: '90 Theron St', location: 'Johnson City, NY', status: 'Sold', type: 'Fix & Flip' },
+];
+
+const stats = [
+  { num: String(portfolio.length), label: 'Projects to Date' },
+  { num: String(portfolio.filter((p) => p.status === 'Active Renovation' || p.status === 'Under Contract').length), label: 'Active Now' },
+  { num: String(portfolio.filter((p) => p.status === 'Sold').length), label: 'Sold & Completed' },
+  { num: '2024', label: 'Year Founded' },
+];
+
 const projects = [
-  { name: '22 James St',  location: 'Binghamton, NY',  status: 'Active Renovation', type: 'Fix & Flip',    gold: true,  progress: 45,   photo: `${BASE}james-exterior.jpeg` },
-  { name: '10 Stone St',  location: 'Binghamton, NY',  status: 'Under Contract',    type: 'Fix & Flip',    gold: true,  progress: null, photo: `${BASE}stone-exterior-front.jpeg` },
+  { name: '22 James St', location: 'Binghamton, NY', status: 'Active Renovation', type: 'Fix & Flip', gold: true, progress: 45, photo: `${BASE}james-exterior.jpeg`, href: '/projects' },
+  { name: '393 Conklin Ave', location: 'Binghamton, NY 13903', status: 'Under Contract', type: 'Fix & Flip', gold: true, progress: null, photo: `${BASE}conklin-exterior-1.jpg`, href: '/upcoming-projects' },
+  { name: '10 Stone St', location: 'Binghamton, NY', status: 'Rented', type: 'Student Housing', gold: false, progress: null, photo: `${BASE}stone-rental-3.jpeg`, href: '/projects' },
 ];
 
 const why = [
@@ -188,7 +197,7 @@ export default function Home() {
                   <img src={`${import.meta.env.BASE_URL}nexus-logo.png`} alt="Nexus Growth Inc." className="h-12 w-auto flex-shrink-0" style={{ filter: 'brightness(0) invert(1)', opacity: 0.9 }} />
                   <div className="min-w-0">
                     <div className="text-xs font-semibold mb-0.5" style={{ color: '#C9912A' }}>Active Renovation</div>
-                    <div className="text-white font-bold text-sm leading-tight">22 James St · Binghamton, NY</div>
+                    <div className="text-white font-bold text-sm leading-tight">22 James St · Binghamton, NY 13903</div>
                     <div className="text-xs mt-1 font-semibold" style={{ color: 'rgba(255,255,255,0.4)' }}>12+ Properties Transformed</div>
                   </div>
                 </div>
@@ -250,7 +259,7 @@ export default function Home() {
                   {/* Location chip */}
                   <div className="absolute bottom-3 right-3 flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs" style={{ background: 'rgba(8,15,24,0.8)', color: 'rgba(255,255,255,0.6)', backdropFilter: 'blur(8px)', border: '1px solid rgba(255,255,255,0.08)' }}>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-3 h-3 flex-shrink-0" style={{ color: '#C9912A' }}><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                    Binghamton, NY
+                    Binghamton, NY 13903
                   </div>
                 </div>
 
@@ -260,7 +269,7 @@ export default function Home() {
                     <h3 className="font-black text-lg text-white mb-0.5">22 James St Renovation</h3>
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-semibold px-2 py-0.5 rounded-full" style={{ background: 'rgba(201,145,42,0.15)', color: '#C9912A' }}>Fix & Flip</span>
-                      <span className="text-xs" style={{ color: 'rgba(255,255,255,0.4)' }}>Full gut renovation underway</span>
+                      <span className="text-xs" style={{ color: 'rgba(255,255,255,0.4)' }}>Full interior renovation</span>
                     </div>
                   </div>
 
@@ -274,8 +283,8 @@ export default function Home() {
                       <div className="h-full rounded-full" style={{ width: '60%', background: 'linear-gradient(90deg, #C9912A, #e8b84b)', boxShadow: '0 0 8px rgba(201,145,42,0.5)' }} />
                     </div>
                     <div className="flex justify-between mt-1">
-                      <span className="text-xs" style={{ color: 'rgba(255,255,255,0.25)' }}>Basement · HVAC · Staircase · Flooring</span>
-                      <span className="text-xs" style={{ color: 'rgba(255,255,255,0.25)' }}>July 2026</span>
+                      <span className="text-xs" style={{ color: 'rgba(255,255,255,0.25)' }}>Kitchen · Bathrooms · Flooring</span>
+                      <span className="text-xs" style={{ color: 'rgba(255,255,255,0.25)' }}>Ongoing</span>
                     </div>
                   </div>
 
@@ -376,9 +385,14 @@ export default function Home() {
             </div>
             <Link to="/projects" className="text-sm font-semibold transition-colors flex-shrink-0" style={{ color: '#C9912A' }}>View All →</Link>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-5">
-            {projects.map(({ name, location, status, type, gold, progress, photo }) => (
-              <Link key={name} to="/projects" className="rounded-2xl overflow-hidden transition-all duration-200 group hover:border-[rgba(201,145,42,0.3)] block" style={{ border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(8,15,24,0.5)', backdropFilter: 'blur(8px)' }}>
+          <div className="flex gap-4 md:grid md:grid-cols-3 overflow-x-auto snap-x snap-mandatory pb-2 md:overflow-visible md:pb-0" style={{ scrollbarWidth: 'none' }}>
+            {projects.map(({ name, location, status, type, gold, progress, photo, href }) => (
+              <Link
+                key={name}
+                to={href}
+                className="rounded-2xl overflow-hidden transition-all duration-200 group hover:border-[rgba(201,145,42,0.3)] block flex-shrink-0 w-72 md:w-auto snap-start"
+                style={{ border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(8,15,24,0.5)', backdropFilter: 'blur(8px)' }}
+              >
                 {/* Card visual */}
                 <div className="h-36 md:h-40 relative overflow-hidden">
                   <img src={photo} alt={name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />

@@ -4,31 +4,21 @@ import PhotoGallery from '../components/PhotoGallery';
 
 const BASE = import.meta.env.BASE_URL;
 
+const stonePhotos = [3, 4, 2, 1, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(
+  (n) => `${BASE}stone-rental-${n}.jpeg`,
+);
+
 const projects = [
   {
     name: '10 Stone St',
     location: 'Binghamton, NY 13903',
-    status: 'Under Contract',
-    type: 'Fix & Flip',
-    gold: true,
-    details: 'Multi-unit property currently under contract. Hardwood floors throughout, updated kitchen with white shaker cabinets and stainless appliances, two bathrooms, in-unit laundry, and multiple bedrooms across two floors. Full renovation planned.',
+    status: 'Rented',
+    type: 'Student Housing',
+    gold: false,
+    details: 'Newly renovated student housing directly across the street from Binghamton General Hospital. About a 10-minute walk to the university campus, with huge storage space and easy access to nearby amenities. Currently rented and no longer available.',
     budget: '',
-    timeline: 'June 2026',
-    photos: [
-      `${BASE}stone-exterior-front.jpeg`,
-      `${BASE}stone-exterior-side.jpeg`,
-      `${BASE}stone-living-room.jpeg`,
-      `${BASE}stone-kitchen.jpeg`,
-      `${BASE}stone-bedroom-1.jpeg`,
-      `${BASE}stone-bedroom-2.jpeg`,
-      `${BASE}stone-bedroom-3.jpeg`,
-      `${BASE}stone-bedroom-4.jpeg`,
-      `${BASE}stone-bath-1.jpeg`,
-      `${BASE}stone-bath-2.jpeg`,
-      `${BASE}stone-laundry.jpeg`,
-      `${BASE}stone-hallway.jpeg`,
-      `${BASE}stone-room.jpeg`,
-    ],
+    timeline: 'Currently Rented',
+    photos: stonePhotos,
   },
   {
     name: '22 James St',
@@ -144,7 +134,7 @@ export default function Projects() {
       <section className="py-10 md:py-20" style={{ background: '#080f18' }}>
         <div className="container-site">
           <div className="section-label mb-2">ACTIVE PROJECTS</div>
-          <h2 className="section-title mb-7 md:mb-10">In Progress</h2>
+          <h2 className="section-title mb-7 md:mb-10">Renovations & Rental Properties</h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 mb-10 md:mb-16">
             {projects.map(({ name, location, status, type, gold, details, budget, timeline, photos }) => (
@@ -192,7 +182,7 @@ export default function Projects() {
                       </div>
                     )}
                     <div className="rounded-lg p-2.5" style={{ background: '#080f18' }}>
-                      <div className="mb-0.5" style={{ color: 'rgba(255,255,255,0.3)' }}>Timeline</div>
+                      <div className="mb-0.5" style={{ color: 'rgba(255,255,255,0.3)' }}>{status === 'Vacant' || status === 'Rented' ? 'Availability' : 'Timeline'}</div>
                       <div style={{ color: 'rgba(255,255,255,0.6)' }}>{timeline}</div>
                     </div>
                   </div>
