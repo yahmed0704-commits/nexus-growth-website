@@ -15,6 +15,12 @@ const upcoming = [
     photos: [
       `${BASE}conklin-exterior-1.jpg`,
       `${BASE}conklin-exterior-2.webp`,
+      `${BASE}conklin-exterior-side.jpg`,
+      `${BASE}conklin-aerial.jpg`,
+      `${BASE}conklin-garage.jpg`,
+      `${BASE}conklin-living.jpg`,
+      `${BASE}conklin-dining.jpg`,
+      `${BASE}conklin-kitchen.jpg`,
     ],
   },
 ];
